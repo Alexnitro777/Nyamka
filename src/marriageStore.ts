@@ -1,4 +1,4 @@
-import { and, eq, or } from 'drizzle-orm';
+import { and, asc, eq, or } from 'drizzle-orm';
 import { db, pool } from './db';
 import { marriages } from './schema';
 
@@ -56,6 +56,22 @@ export async function getMarriage(
     userB: row.userB,
     marriedAt: row.marriedAt,
   };
+}
+
+export async function getGuildMarriages(guildId: string): Promise<MarriageRecord[]> {
+  await ensureMarriageTable();
+  const rows = await db
+    .select()
+    .from(marriages)
+    .where(eq(marriages.guildId, guildId))
+    .orderBy(asc(marriages.marriedAt));
+
+  return rows.map((row) => ({
+    guildId: row.guildId,
+    userA: row.userA,
+    userB: row.userB,
+    marriedAt: row.marriedAt,
+  }));
 }
 
 export function getPartnerId(record: MarriageRecord, userId: string): string {
