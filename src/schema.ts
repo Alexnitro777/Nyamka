@@ -6,6 +6,7 @@ import {
   int,
   primaryKey,
   index,
+  uniqueIndex,
 } from 'drizzle-orm/mysql-core';
 
 export const applications = mysqlTable(
@@ -85,4 +86,18 @@ export const appConfig = mysqlTable('app_config', {
   key: varchar('key', { length: 64 }).primaryKey().notNull(),
   value: text('value').notNull(),
 });
+
+export const marriages = mysqlTable(
+  'marriages',
+  {
+    guildId: varchar('guildId', { length: 32 }).notNull(),
+    userA: varchar('userA', { length: 32 }).notNull(),
+    userB: varchar('userB', { length: 32 }).notNull(),
+    marriedAt: bigint('marriedAt', { mode: 'number' }).notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.guildId, table.userA] }),
+    uniqueIndex('idx_marriages_guild_user_b').on(table.guildId, table.userB),
+  ],
+);
 
