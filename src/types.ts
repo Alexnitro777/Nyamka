@@ -36,7 +36,7 @@ export interface GuildConfig {
 
 export interface SlashCommand {
   data: Omit<SlashCommandBuilder, 'addSubcommand' | 'addSubcommandGroup'>;
-  access?: 'owner' | 'ststaff' | 'staff';
+  access?: 'public' | 'owner' | 'ststaff' | 'staff';
   execute: (interaction: ChatInputCommandInteraction, gc: GuildConfig) => Promise<void>;
 }
 

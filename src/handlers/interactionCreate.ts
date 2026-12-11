@@ -24,7 +24,7 @@ export async function handleInteraction(client: BotClient, interaction: Interact
       }
 
       const required = cmd.access ?? 'owner';
-      if (!hasCommandAccess(interaction, gc, required)) {
+      if (required !== 'public' && !hasCommandAccess(interaction, gc, required)) {
         await interaction.reply({
           content: '⛔ У тебя нет доступа к этой команде.',
           flags: MessageFlags.Ephemeral,

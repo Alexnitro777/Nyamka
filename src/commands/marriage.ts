@@ -20,6 +20,8 @@ const command: SlashCommand = {
         .setRequired(false),
     ) as unknown as SlashCommand['data'],
 
+  access: 'public',
+
   async execute(interaction: ChatInputCommandInteraction, _gc: GuildConfig): Promise<void> {
     if (!interaction.guildId) {
       await interaction.reply({
